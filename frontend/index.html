@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipCut AI — Умная нарезка лучших моментов из видео</title>
+  <meta name="description" content="Загрузите видео или вставьте ссылку на YouTube — ClipCut AI найдёт самые интересные моменты и автоматически склеит их в единый ролик." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" id="brandHomeBtn">
+        <span class="brand-mark">CC</span>
+        <span class="brand-name">ClipCut</span>
+        <span class="brand-sub">AI Highlights</span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="engine-indicator" id="engineIndicator">
+          <span class="engine-dot" id="engineDot"></span>
+          <span id="engineLabel">Локальный движок</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="openSettingsBtn">
+          Настройки AI
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="newVideoBtn">
+          + Новое видео
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intake-section" id="intakeSection">
+      <div class="hero-header">
+        <h1>Склеивай только самые интересные моменты из видео</h1>
+        <p>
+          Вставь ссылку на YouTube или загрузи видеофайл. Алгоритм найдёт пики эмоций, динамичные сцены и самые пересматриваемые фрагменты, а затем склеит их в готовый MP4.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="intake-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tabYoutube" role="tab" aria-selected="true">
+            Ссылка на YouTube
+          </button>
+          <button type="button" class="tab-btn" id="tabUpload" role="tab" aria-selected="false">
+            Загрузить видео с ПК
+          </button>
+        </div>
+
+        <div class="intake-body">
+          <div id="panelYoutube">
+            <form class="url-form" id="youtubeForm">
+              <input
+                type="url"
+                id="youtubeUrlInput"
+                class="text-input"
+                placeholder="https://www.youtube.com/watch?v=..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="startYoutubeBtn">
+                Найти хайлайты
+              </button>
+            </form>
+            <p class="url-hint">
+              Поддерживаются обычные ролики и Shorts. Если у видео есть карта «Самые пересматриваемые моменты», она автоматически усиливает точность отбора.
+            </p>
+          </div>
+
+          <div id="panelUpload" class="hidden">
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" accept=".mp4,.mov,.webm,.mkv,.avi,.m4v" class="hidden" />
+              <div class="dropzone-title">Перетащи видео сюда или нажми для выбора</div>
+              <p class="dropzone-sub">Форматы MP4, MOV, WebM, MKV · обработка происходит локально через ffmpeg</p>
+            </div>
+          </div>
+
+          <div class="config-strip">
+            <div class="field-group">
+              <label class="field-label" for="presetSelect">Стиль нарезки</label>
+              <select id="presetSelect" class="select-input">
+                <option value="balanced" selected>Сбалансированный</option>
+                <option value="dynamic">Динамичный (короткие клипы)</option>
+                <option value="best3">Только Топ-3 момента</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="maxClipsRange">
+                <span>Количество моментов</span>
+                <span class="field-value" id="maxClipsValue">5</span>
+              </label>
+              <input type="range" id="maxClipsRange" min="2" max="10" value="5" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="clipDurationRange">
+                <span>Длина одного клипа</span>
+                <span class="field-value" id="clipDurationValue">10 сек</span>
+              </label>
+              <input type="range" id="clipDurationRange" min="5" max="25" value="10" />
+            </div>
+          </div>
+
+          <div class="intake-footer">
+            <span class="demo-callout">Хочешь проверить работу склейки прямо сейчас без ссылки?</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="runDemoBtn">
+              Попробовать на демо-видео
+            </button>
+          </div>
+
+          <div class="error-banner hidden" id="intakeError">
+            <span id="intakeErrorText"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="closeIntakeError">Скрыть</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-section hidden" id="progressSection">
+      <div class="panel progress-card">
+        <h2 class="progress-title" id="progressTitle">Обработка видео…</h2>
+        <p class="progress-msg" id="progressMsg">Подготовка к анализу</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressStatus">QUEUED</span>
+          <span id="progressPct">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-section hidden" id="studioSection">
+      <div class="studio-header">
+        <div class="studio-title-wrap">
+          <h2 id="studioTitle">Название видео</h2>
+          <div class="studio-meta">
+            <span class="mono-tag" id="studioDuration">00:00</span>
+            <span class="mono-tag" id="studioResolution">1280×720</span>
+            <span id="studioAnalysisNote">Локальный анализ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-banner hidden" id="studioError" style="margin-bottom: 16px;">
+        <span id="studioErrorText"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeStudioError">Скрыть</button>
+      </div>
+
+      <div class="studio-grid">
+        <div class="panel player-card">
+          <div class="player-mode-bar">
+            <div class="segmented">
+              <button type="button" class="active" id="modeSourceBtn">Исходное видео</button>
+              <button type="button" id="modeOutputBtn" disabled>Готовая нарезка</button>
+            </div>
+            <span class="mono-tag" id="currentTimeDisplay">00:00.0</span>
+          </div>
+
+                    <div class="video-shell" id="videoShell">
+            <video id="videoPlayer" controls playsinline></video>
+            <div class="vertical-guide hidden" id="verticalGuide">
+              <div class="vertical-guide-box" id="verticalGuideBox">
+                <span class="vertical-guide-label" id="verticalGuideLabel">9:16 Авто-слежение</span>
+              </div>
+            </div>
+            <div class="preview-pill hidden" id="previewPill">Фрагмент</div>
+            <div class="clip-progress-bar hidden" id="clipProgressBar">
+              <div class="clip-progress-fill" id="clipProgressFill"></div>
+            </div>
+          </div>
+          <div class="timeline-block" id="timelineBlock">
+            <div class="timeline-head">
+              <span>Карта интереса по всему видео (кликни, чтобы перейти)</span>
+              <div class="timeline-legend">
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: rgba(232, 93, 42, 0.45);"></span>
+                  Выбранные хайлайты
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: #e5a93c;"></span>
+                  Уровень динамики
+                </span>
+              </div>
+            </div>
+            <div class="timeline-canvas-wrap">
+              <canvas id="timelineCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="export-bar">
+            <div class="export-controls">
+              <div class="field-group">
+                <label class="field-label" for="transitionSelect">Переходы</label>
+                <select id="transitionSelect" class="select-input">
+                  <option value="crossfade" selected>Плавная склейка</option>
+                  <option value="cut">Жёсткий срез (быстрее)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="aspectSelect">Формат ролика</label>
+                <select id="aspectSelect" class="select-input">
+                  <option value="original" selected>16:9 Оригинал</option>
+                  <option value="vertical">9:16 Shorts / Reels</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="export-actions">
+              <button type="button" class="btn btn-primary" id="stitchBtn">
+                Склеить хайлайты
+              </button>
+              <a href="#" class="btn btn-success hidden" id="downloadBtn" download>
+                Скачать MP4
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel clips-card">
+          <div class="clips-header">
+            <div>
+              <h3>Найденные моменты</h3>
+              <div class="clips-summary" id="clipsSummary">0 клипов · 0.0 сек</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="reanalyzeBtn">
+              Пересчитать
+            </button>
+          </div>
+          <div class="clips-list" id="clipsList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsModalTitle">Настройки движка анализа</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeSettingsBtn">Закрыть</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="aiProviderSelect">Режим поиска моментов</label>
+          <select id="aiProviderSelect" class="select-input">
+            <option value="local">Локальный движок (бесплатно, без API-ключей)</option>
+            <option value="openai">Гибрид + OpenAI (GPT-4o-mini по субтитрам)</option>
+            <option value="gemini">Гибрид + Google Gemini (2.0 Flash по субтитрам)</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="apiKeyGroup">
+          <label class="field-label" for="aiApiKeyInput">API-ключ провайдера</label>
+          <input
+            type="password"
+            id="aiApiKeyInput"
+            class="text-input"
+            placeholder="sk-... или AIza..."
+            autocomplete="off"
+          />
+          <p class="help-note">
+            Ключ сохраняется только в localStorage твоего браузера и отправляется только при запуске анализа.
+          </p>
+        </div>
+
+        <div class="field-group hidden" id="aiPromptGroup">
+          <label class="field-label" for="aiPromptInput">Пожелания для нейросети (необязательно)</label>
+          <input
+            type="text"
+            id="aiPromptInput"
+            class="text-input"
+            placeholder="Например: выбирай самые смешные моменты и ключевые выводы"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="youtubeCookiesInput">YouTube cookies.txt (опционально для облачных серверов)</label>
+          <textarea
+            id="youtubeCookiesInput"
+            class="text-input"
+            rows="3"
+            placeholder="# Netscape HTTP Cookie File..."
+            style="resize: vertical; font-family: var(--font-mono); font-size: 12px;"
+          ></textarea>
+          <p class="help-note">
+            Нужно только если YouTube выдаёт 403 / проверку бота на облачном IP. На обычном ПК обычно работает без cookies.
+          </p>
+        </div>
+
+        <p class="help-note">
+          В локальном режиме ClipCut анализирует громкость звука, резкую смену кадров и карту популярных моментов YouTube. При подключении OpenAI или Gemini дополнительно учитывается смысл речи из субтитров.
+        </p>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="cancelSettingsBtn">Отмена</button>
+        <button type="button" class="btn btn-primary btn-sm" id="saveSettingsBtn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
