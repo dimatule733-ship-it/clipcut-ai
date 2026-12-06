@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="cinema">
+<html lang="ru" data-theme="popart">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ClipCut AI — Умная нарезка лучших моментов из видео</title>
+  <title>ClipCut AI — Яркая нарезка лучших моментов</title>
   <meta name="description" content="Скинь ссылку на YouTube или видео — ClipCut AI найдёт самые яркие моменты, плавно скадрирует под Shorts 9:16 и склеит в Full HD 1080p." />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ClipCut AI — Умная нарезка хайлайтов из видео" />
+  <meta property="og:title" content="ClipCut AI — Яркая нарезка хайлайтов из видео" />
   <meta property="og:description" content="Автопоиск самых интересных моментов с YouTube и файлов, плавная камера 9:16 для Shorts и склейка в Full HD." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0b0c0f" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5a1f'/%3E%3Cstop offset='100%25' stop-color='%23ffb020'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolygon points='25,18 49,32 25,46' fill='%230b0c0f'/%3E%3Crect x='15' y='18' width='5' height='28' rx='2.5' fill='%230b0c0f'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#ff2e88" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2e88'/%3E%3Cstop offset='52%25' stop-color='%23ffd60a'/%3E%3Cstop offset='100%25' stop-color='%2300f0d0'/%3E%3C/linearGradient%3E%3ClinearGradient id='shine' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='4' width='60' height='60' rx='18' fill='%238c0b49'/%3E%3Crect x='2' y='1' width='60' height='58' rx='18' fill='url(%23bg)'/%3E%3Crect x='6' y='4' width='52' height='24' rx='12' fill='url(%23shine)'/%3E%3Cpolygon points='24,18 46,30 24,42' fill='%23ffffff'/%3E%3Cpath d='M49 9l1.8 4.2L55 15l-4.2 1.8L49 21l-1.8-4.2L43 15l4.2-1.8z' fill='%23ffffff'/%3E%3Cpath d='M14 40l1.2 2.8L18 44l-2.8 1.2L14 48l-1.2-2.8L10 44l2.8-1.2z' fill='%23ffd60a'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -23,11 +24,47 @@
     <span class="bg-orb orb-1"></span>
     <span class="bg-orb orb-2"></span>
     <span class="bg-orb orb-3"></span>
+    <span class="bg-orb orb-4"></span>
+
+    <span class="sparkle sp-1">✦</span>
+    <span class="sparkle sp-2">✦</span>
+    <span class="sparkle sp-3">✧</span>
+    <span class="sparkle sp-4">✦</span>
+    <span class="sparkle sp-5">✧</span>
+    <span class="sparkle sp-6">✦</span>
+
+    <svg class="bg-wave wave-1" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,128 C240,210 480,40 720,120 C960,200 1200,50 1440,128 L1440,220 L0,220 Z" />
+    </svg>
+    <svg class="bg-wave wave-2" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,150 C300,60 600,210 900,120 C1140,55 1320,165 1440,110 L1440,220 L0,220 Z" />
+    </svg>
   </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <a href="/" class="brand" id="brandHomeBtn">
-        <span class="brand-mark">CC</span>
+        <span class="brand-logo-3d" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40">
+            <defs>
+              <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff2e88" />
+                <stop offset="52%" stop-color="#ffd60a" />
+                <stop offset="100%" stop-color="#00f0d0" />
+              </linearGradient>
+              <linearGradient id="logoShine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="5" width="60" height="58" rx="18" fill="rgba(140, 11, 73, 0.75)" />
+            <rect x="2" y="1" width="60" height="58" rx="18" fill="url(#logoBg)" />
+            <rect x="6" y="4" width="52" height="23" rx="12" fill="url(#logoShine)" />
+            <polygon points="24,18 46,30 24,42" fill="#ffffff" />
+            <path d="M49 9l1.8 4.2L55 15l-4.2 1.8L49 21l-1.8-4.2L43 15l4.2-1.8z" fill="#ffffff" />
+            <path d="M14 40l1.2 2.8L18 44l-2.8 1.2L14 48l-1.2-2.8L10 44l2.8-1.2z" fill="#ffd60a" />
+          </svg>
+        </span>
         <span class="brand-text">
           <span class="brand-name">ClipCut</span>
           <span class="brand-sub">AI Studio</span>
@@ -36,9 +73,9 @@
 
       <div class="topbar-actions">
         <div class="theme-switcher" role="group" aria-label="Выбор темы">
-          <button type="button" class="theme-chip active" data-theme-set="cinema" title="Кино-студия (Оранжевый)">Кино</button>
-          <button type="button" class="theme-chip" data-theme-set="mint" title="Неон-бирюза">Неон</button>
-          <button type="button" class="theme-chip" data-theme-set="light" title="Светлая тема">День</button>
+          <button type="button" class="theme-chip active" data-theme-set="popart">Поп-арт</button>
+          <button type="button" class="theme-chip" data-theme-set="tropic">Тропик</button>
+          <button type="button" class="theme-chip" data-theme-set="sunny">Солнце</button>
         </div>
 
         <div class="engine-indicator" id="engineIndicator">
@@ -46,7 +83,7 @@
           <span id="engineLabel">Локальный движок</span>
         </div>
 
-        <button type="button" class="btn btn-secondary btn-sm" id="openShareBtn" title="Поделиться сайтом в соцсетях">
+        <button type="button" class="btn btn-secondary btn-sm" id="openShareBtn">
           Поделиться
         </button>
         <button type="button" class="btn btn-secondary btn-sm" id="openSettingsBtn">
@@ -62,9 +99,12 @@
   <main class="container">
     <section class="intake-section" id="intakeSection">
       <div class="hero-header">
-        <h1>Склеивай только самые яркие моменты из любого видео</h1>
+        <div class="hero-equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h1>Вырезай только самые сочные моменты из видео</h1>
         <p>
-          Вставь ссылку на YouTube или загрузи файл с телефона и ПК. Движок найдёт кульминации, плавно наведёт камеру для Shorts 9:16 и соберёт ролик в Full HD.
+          Кидай ссылку на YouTube или загружай ролик с телефона — ClipCut найдёт пики эмоций, плавно наведёт камеру для Shorts 9:16 и склеит всё в Full HD!
         </p>
       </div>
 
@@ -90,11 +130,11 @@
                 required
               />
               <button type="submit" class="btn btn-primary btn-lg" id="startYoutubeBtn">
-                Найти хайлайты
+                Найти хайлайты ✦
               </button>
             </form>
             <p class="url-hint">
-              Скачивание в 1080p Full HD · учитывается громкость, динамика сцен и карта «Самые пересматриваемые моменты» YouTube.
+              Скачивание в 1080p Full HD · анализ звука, динамики сцен и карты «Самые пересматриваемые моменты» YouTube.
             </p>
           </div>
 
@@ -103,7 +143,7 @@
               <input type="file" id="fileInput" accept=".mp4,.mov,.webm,.mkv,.avi,.m4v,video/*" class="hidden" />
               <div class="dropzone-icon">↑</div>
               <div class="dropzone-title">Перетащи видео сюда или нажми для выбора</div>
-              <p class="dropzone-sub">MP4, MOV, WebM, MKV · подходит видео из галереи телефона или с компьютера</p>
+              <p class="dropzone-sub">MP4, MOV, WebM, MKV · подходит видео прямо из галереи телефона или с ПК</p>
             </div>
           </div>
 
@@ -112,7 +152,7 @@
               <label class="field-label" for="presetSelect">Стиль нарезки</label>
               <select id="presetSelect" class="select-input">
                 <option value="balanced" selected>Сбалансированный</option>
-                <option value="dynamic">Динамичный (короткие клипы)</option>
+                <option value="dynamic">Динамичный (быстрый монтаж)</option>
                 <option value="best3">Только Топ-3 момента</option>
               </select>
             </div>
@@ -135,8 +175,8 @@
           </div>
 
           <div class="intake-footer">
-            <span class="demo-callout">Нет ссылки под рукой? Протестируй всю студию на демо-ролике:</span>
-            <button type="button" class="btn btn-secondary btn-sm" id="runDemoBtn">
+            <span class="demo-callout">Хочешь сразу проверить магию склейки без ссылки?</span>
+            <button type="button" class="btn btn-accent-alt btn-sm" id="runDemoBtn">
               Запустить демо-видео
             </button>
           </div>
@@ -149,20 +189,20 @@
       </div>
 
       <div class="features-grid">
-        <article class="feature-card">
-          <div class="feature-num">01</div>
-          <h3>Умная камера 9:16</h3>
-          <p>В режиме Shorts камера сама плавно следует за лицами и действием в кадре — или фиксируется слева, справа и по центру.</p>
+        <article class="feature-card card-pink">
+          <div class="feature-badge">9:16 SHORTS</div>
+          <h3>Умная плавная камера</h3>
+          <p>Камера сама плавно следует за лицами и действием в кадре, либо фиксируется слева, справа и по центру.</p>
         </article>
-        <article class="feature-card">
-          <div class="feature-num">02</div>
-          <h3>Full HD 1080p качество</h3>
+        <article class="feature-card card-cyan">
+          <div class="feature-badge">FULL HD 1080P</div>
+          <h3>Максимальное качество</h3>
           <p>Загрузка в 1080p и экспорт через ffmpeg с профилем High (CRF 17) и чистым звуком 192 kbps.</p>
         </article>
-        <article class="feature-card">
-          <div class="feature-num">03</div>
-          <h3>Гибридный AI-отбор</h3>
-          <p>Работает бесплатно локально, а при желании подключается OpenAI или Gemini для выбора моментов по смыслу.</p>
+        <article class="feature-card card-yellow">
+          <div class="feature-badge">ГИБРИД AI</div>
+          <h3>Бесплатно + OpenAI / Gemini</h3>
+          <p>Находит хайлайты бесплатно локально, а в настройках можно подключить нейросеть по смыслу речи.</p>
         </article>
       </div>
     </section>
@@ -225,11 +265,11 @@
 
           <div class="timeline-block" id="timelineBlock">
             <div class="timeline-head">
-              <span>Карта интереса (кликни по графику, чтобы перейти · Пробел — пауза)</span>
+              <span>Карта интереса (кликни по графику · Пробел — пауза)</span>
               <div class="timeline-legend">
                 <span class="legend-item">
                   <span class="legend-swatch swatch-accent"></span>
-                  Выбранные хайлайты
+                  Хайлайты
                 </span>
                 <span class="legend-item">
                   <span class="legend-swatch swatch-amber"></span>
@@ -261,10 +301,10 @@
             </div>
 
             <div class="export-actions">
-              <button type="button" class="btn btn-primary" id="stitchBtn">
-                Склеить хайлайты
+              <button type="button" class="btn btn-primary btn-lg" id="stitchBtn">
+                Склеить хайлайты ✦
               </button>
-              <a href="#" class="btn btn-success hidden" id="downloadBtn" download>
+              <a href="#" class="btn btn-success btn-lg hidden" id="downloadBtn" download>
                 Скачать MP4
               </a>
             </div>
@@ -320,9 +360,7 @@
             placeholder="sk-... или AIza..."
             autocomplete="off"
           />
-          <p class="help-note">
-            Ключ сохраняется только в localStorage твоего браузера.
-          </p>
+          <p class="help-note">Ключ сохраняется только в localStorage твоего браузера.</p>
         </div>
 
         <div class="field-group hidden" id="aiPromptGroup">
@@ -331,7 +369,7 @@
             type="text"
             id="aiPromptInput"
             class="text-input"
-            placeholder="Например: выбирай самые смешные моменты и ключевые выводы"
+            placeholder="Например: выбирай самые смешные моменты и кульминации"
           />
         </div>
 
@@ -371,14 +409,14 @@
         </div>
 
         <div class="share-social-grid">
-          <a href="#" target="_blank" rel="noopener" class="share-social-btn tg" id="shareTelegram">Telegram</a>
-          <a href="#" target="_blank" rel="noopener" class="share-social-btn wa" id="shareWhatsapp">WhatsApp</a>
-          <a href="#" target="_blank" rel="noopener" class="share-social-btn x" id="shareTwitter">X / Twitter</a>
-          <button type="button" class="share-social-btn native hidden" id="shareNativeBtn">Ещё…</button>
+          <a href="#" target="_blank" rel="noopener" class="share-social-btn" id="shareTelegram">Telegram</a>
+          <a href="#" target="_blank" rel="noopener" class="share-social-btn" id="shareWhatsapp">WhatsApp</a>
+          <a href="#" target="_blank" rel="noopener" class="share-social-btn" id="shareTwitter">X / Twitter</a>
+          <button type="button" class="share-social-btn hidden" id="shareNativeBtn">Ещё…</button>
         </div>
 
         <p class="help-note" id="shareLocalHint">
-          Если сейчас адрес начинается с 127.0.0.1, он открывается только на этом ПК. Чтобы скинуть сайт друзьям или открыть с телефона, открой свою ссылку на Render.
+          Если сейчас адрес начинается с 127.0.0.1, он открывается только на этом ПК. Для друзей используй свою ссылку на Render.
         </p>
       </div>
     </div>
