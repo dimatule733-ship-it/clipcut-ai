@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = "clipcut_ai_settings_v1";
+  const THEME_KEY = "clipcut_ai_theme_v1";
 
   const state = {
     job: null,
@@ -18,6 +19,7 @@
     engineDot: document.getElementById("engineDot"),
     engineLabel: document.getElementById("engineLabel"),
     openSettingsBtn: document.getElementById("openSettingsBtn"),
+    openShareBtn: document.getElementById("openShareBtn"),
 
     intakeSection: document.getElementById("intakeSection"),
     tabYoutube: document.getElementById("tabYoutube"),
@@ -49,6 +51,7 @@
     studioTitle: document.getElementById("studioTitle"),
     studioDuration: document.getElementById("studioDuration"),
     studioResolution: document.getElementById("studioResolution"),
+    savingsTag: document.getElementById("savingsTag"),
     studioAnalysisNote: document.getElementById("studioAnalysisNote"),
     studioError: document.getElementById("studioError"),
     studioErrorText: document.getElementById("studioErrorText"),
@@ -75,6 +78,9 @@
     clipsSummary: document.getElementById("clipsSummary"),
     clipsList: document.getElementById("clipsList"),
     reanalyzeBtn: document.getElementById("reanalyzeBtn"),
+    selectAllClipsBtn: document.getElementById("selectAllClipsBtn"),
+    selectTop3ClipsBtn: document.getElementById("selectTop3ClipsBtn"),
+    reverseClipsBtn: document.getElementById("reverseClipsBtn"),
 
     settingsModal: document.getElementById("settingsModal"),
     closeSettingsBtn: document.getElementById("closeSettingsBtn"),
@@ -86,7 +92,47 @@
     aiPromptGroup: document.getElementById("aiPromptGroup"),
     aiPromptInput: document.getElementById("aiPromptInput"),
     youtubeCookiesInput: document.getElementById("youtubeCookiesInput"),
+
+    shareModal: document.getElementById("shareModal"),
+    closeShareBtn: document.getElementById("closeShareBtn"),
+    shareUrlInput: document.getElementById("shareUrlInput"),
+    copyShareUrlBtn: document.getElementById("copyShareUrlBtn"),
+    shareTelegram: document.getElementById("shareTelegram"),
+    shareWhatsapp: document.getElementById("shareWhatsapp"),
+    shareTwitter: document.getElementById("shareTwitter"),
+    shareNativeBtn: document.getElementById("shareNativeBtn"),
+    shareLocalHint: document.getElementById("shareLocalHint"),
+
+    toastStack: document.getElementById("toastStack"),
   };
+
+  function showToast(text) {
+    const node = document.createElement("div");
+    node.className = "toast";
+    node.textContent = text;
+    els.toastStack.appendChild(node);
+    setTimeout(() => {
+      node.style.opacity = "0";
+      node.style.transition = "opacity 0.25s ease";
+      setTimeout(() => node.remove(), 260);
+    }, 2600);
+  }
+
+  function applyTheme(theme) {
+    const valid = ["cinema", "mint", "light"].includes(theme) ? theme : "cinema";
+    document.documentElement.setAttribute("data-theme", valid);
+    try {
+      localStorage.setItem(THEME_KEY, valid);
+    } catch (_) {}
+    document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.themeSet === valid);
+    });
+    requestAnimationFrame(drawTimeline);
+  }
+
+  document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.themeSet));
+  });
 
   function loadSettings() {
     try {
@@ -233,10 +279,31 @@
 
       if (job.status === "done" && job.output_url) {
         switchPlayerMode("output");
+        if (prevStatus === "stitching") {
+          showToast("Готово! Нарезка склеена в Full HD и готова к скачиванию.");
+        }
       } else if (prevStatus !== "ready") {
         switchPlayerMode("source");
+        showToast(`Найдено ${state.segments.length} лучших моментов!`);
       }
       requestAnimationFrame(drawTimeline);
+    }
+  }
+
+  function updateSavingsBadge() {
+    if (!state.job || !state.job.duration) {
+      els.savingsTag.classList.add("hidden");
+      return;
+    }
+    const totalSel = state.segments
+      .filter((s) => s.enabled)
+      .reduce((acc, s) => acc + Math.max(0, s.end - s.start), 0);
+    if (totalSel > 0 && state.job.duration > totalSel) {
+      const savedPct = Math.round((1 - totalSel / state.job.duration) * 100);
+      els.savingsTag.textContent = `Сжато на ${savedPct}% (${formatTime(totalSel)} вместо ${formatTime(state.job.duration)})`;
+      els.savingsTag.classList.remove("hidden");
+    } else {
+      els.savingsTag.classList.add("hidden");
     }
   }
 
@@ -316,6 +383,7 @@
     const totalSec = enabled.reduce((acc, s) => acc + Math.max(0, s.end - s.start), 0);
     els.clipsSummary.textContent = `${enabled.length} из ${state.segments.length} · ${totalSec.toFixed(1)} сек`;
     els.stitchBtn.disabled = enabled.length === 0;
+    updateSavingsBadge();
 
     const isVertical = els.aspectSelect.value === "vertical";
     els.clipsList.innerHTML = "";
@@ -467,15 +535,20 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
 
+    const style = getComputedStyle(document.documentElement);
+    const accent = style.getPropertyValue("--accent").trim() || "#ff5a1f";
+    const amber = style.getPropertyValue("--amber").trim() || "#ffb020";
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
     const w = rect.width;
     const h = rect.height;
     const dur = Math.max(0.1, state.job.duration || 1);
     const scores = state.job.timeline_scores || [];
 
-    ctx.fillStyle = "#111317";
+    ctx.fillStyle = isLight ? "#eae8e1" : "#111317";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+    ctx.strokeStyle = isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.05)";
     ctx.lineWidth = 1;
     [0.25, 0.5, 0.75].forEach((frac) => {
       const y = Math.round(h * frac) + 0.5;
@@ -489,14 +562,14 @@
       if (!seg.enabled) return;
       const x1 = (seg.start / dur) * w;
       const x2 = (seg.end / dur) * w;
-      ctx.fillStyle =
-        state.activeSegmentId === seg.id
-          ? "rgba(232, 93, 42, 0.42)"
-          : "rgba(232, 93, 42, 0.22)";
+      ctx.save();
+      ctx.globalAlpha = state.activeSegmentId === seg.id ? 0.36 : 0.2;
+      ctx.fillStyle = accent;
       ctx.fillRect(x1, 0, Math.max(2, x2 - x1), h);
+      ctx.restore();
 
-      ctx.fillStyle = "#e85d2a";
-      ctx.fillRect(x1, 0, Math.max(2, x2 - x1), 3);
+      ctx.fillStyle = accent;
+      ctx.fillRect(x1, 0, Math.max(2, x2 - x1), 3.5);
     });
 
     if (scores.length > 1) {
@@ -507,24 +580,15 @@
         if (idx === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = "#e5a93c";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = amber;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
-
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, "rgba(229, 169, 60, 0.22)");
-      grad.addColorStop(1, "rgba(229, 169, 60, 0.01)");
-      ctx.fillStyle = grad;
-      ctx.fill();
     }
 
     const curr = els.videoPlayer.currentTime || 0;
     const px = Math.max(0, Math.min(w, (curr / dur) * w));
-    ctx.strokeStyle = "#f3f2ee";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = isLight ? "#14161a" : "#ffffff";
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(px, 0);
     ctx.lineTo(px, h);
@@ -538,6 +602,47 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+
+  els.selectAllClipsBtn.addEventListener("click", () => {
+    state.segments.forEach((s) => (s.enabled = true));
+    renderClipsList();
+    drawTimeline();
+    showToast("Выбраны все моменты");
+  });
+
+  els.selectTop3ClipsBtn.addEventListener("click", () => {
+    const topIds = new Set(
+      [...state.segments]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3)
+        .map((s) => s.id)
+    );
+    state.segments.forEach((s) => (s.enabled = topIds.has(s.id)));
+    renderClipsList();
+    drawTimeline();
+    showToast("Оставлены только Топ-3 момента");
+  });
+
+  els.reverseClipsBtn.addEventListener("click", () => {
+    state.segments.reverse();
+    renderClipsList();
+    drawTimeline();
+    showToast("Порядок клипов перевёрнут");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (els.studioSection.classList.contains("hidden")) return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      if (els.videoPlayer.paused) els.videoPlayer.play().catch(() => {});
+      else els.videoPlayer.pause();
+    } else if (e.code === "ArrowRight") {
+      els.videoPlayer.currentTime = Math.min(els.videoPlayer.duration || 0, els.videoPlayer.currentTime + 5);
+    } else if (e.code === "ArrowLeft") {
+      els.videoPlayer.currentTime = Math.max(0, els.videoPlayer.currentTime - 5);
+    }
+  });
 
   els.tabYoutube.addEventListener("click", () => {
     els.tabYoutube.classList.add("active");
@@ -808,7 +913,55 @@
     saveSettingsToStorage();
     updateEngineBadge();
     closeSettingsModal();
+    showToast("Настройки сохранены");
   });
 
+  function openShareModal() {
+    const shareUrl = window.location.origin;
+    const shareText = "ClipCut AI — умная нарезка лучших моментов из видео и YouTube в Full HD!";
+    els.shareUrlInput.value = shareUrl;
+    els.shareTelegram.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+    els.shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`;
+    els.shareTwitter.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
+    const isLocal = shareUrl.includes("127.0.0.1") || shareUrl.includes("localhost");
+    els.shareLocalHint.classList.toggle("hidden", !isLocal);
+    els.shareNativeBtn.classList.toggle("hidden", !navigator.share);
+    els.shareModal.classList.remove("hidden");
+  }
+
+  function closeShareModal() {
+    els.shareModal.classList.add("hidden");
+  }
+
+  els.openShareBtn.addEventListener("click", openShareModal);
+  els.closeShareBtn.addEventListener("click", closeShareModal);
+  els.shareModal.addEventListener("click", (e) => {
+    if (e.target === els.shareModal) closeShareModal();
+  });
+
+  els.copyShareUrlBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(els.shareUrlInput.value);
+      showToast("Ссылка скопирована!");
+    } catch (_) {
+      els.shareUrlInput.select();
+      document.execCommand("copy");
+      showToast("Ссылка скопирована!");
+    }
+  });
+
+  els.shareNativeBtn.addEventListener("click", async () => {
+    if (!navigator.share) return;
+    try {
+      await navigator.share({
+        title: "ClipCut AI",
+        text: "Умная нарезка лучших моментов из видео и YouTube в Full HD",
+        url: window.location.origin,
+      });
+    } catch (_) {}
+  });
+
+  applyTheme(localStorage.getItem(THEME_KEY) || "cinema");
   updateEngineBadge();
 })();
