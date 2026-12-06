@@ -962,6 +962,201 @@
     } catch (_) {}
   });
 
+  const LANG_KEY = "clipcut_ai_lang_v1";
+  const I18N = {
+    ru: {
+      theme_popart: "Поп-арт",
+      theme_tropic: "Тропик",
+      theme_sunny: "Солнце",
+      share: "Поделиться",
+      settings: "Настройки AI",
+      newVideo: "+ Новое видео",
+      heroTitle: "Вырезай только самые сочные моменты из видео",
+      heroSub: "Кидай ссылку на YouTube или загружай ролик с телефона — ClipCut найдёт пики эмоций, плавно наведёт камеру для Shorts 9:16 и склеит всё в Full HD!",
+      tabYt: "Ссылка на YouTube",
+      tabUp: "Загрузить с ПК / телефона",
+      findBtn: "Найти хайлайты ✦",
+      urlHint: "Скачивание в 1080p Full HD · анализ звука, динамики сцен и карты «Самые пересматриваемые моменты» YouTube.",
+      dropTitle: "Перетащи видео сюда или нажми для выбора",
+      dropSub: "MP4, MOV, WebM, MKV · подходит видео прямо из галереи телефона или с ПК",
+      presetLabel: "Стиль нарезки",
+      clipsCountLabel: "Количество моментов",
+      clipLenLabel: "Длина одного клипа",
+      demoCallout: "Хочешь сразу проверить магию склейки без ссылки?",
+      demoBtn: "Запустить демо-видео",
+      f1Title: "Умная плавная камера",
+      f1Text: "Камера сама плавно следует за лицами и действием в кадре, либо фиксируется слева, справа и по центру.",
+      f2Title: "Максимальное качество",
+      f2Text: "Загрузка в 1080p и экспорт через ffmpeg с профилем High (CRF 17) и чистым звуком 192 kbps.",
+      f3Title: "Бесплатно + OpenAI / Gemini",
+      f3Text: "Находит хайлайты бесплатно локально, а в настройках можно подключить нейросеть по смыслу речи.",
+      modeSource: "Исходное видео",
+      modeOutput: "Готовая нарезка",
+      stitchBtn: "Склеить хайлайты ✦",
+      downloadBtn: "Скачать MP4",
+      foundTitle: "Найденные моменты",
+      reanalyzeBtn: "Пересчитать",
+      allBtn: "Все",
+      top3Btn: "Только Топ-3",
+      reverseBtn: "Перевернуть порядок",
+      settingsTitle: "Настройки движка анализа",
+      shareTitle: "Поделиться ClipCut AI",
+      copyBtn: "Копировать",
+      saveBtn: "Сохранить",
+      cancelBtn: "Отмена",
+      closeBtn: "Закрыть",
+    },
+    uk: {
+      theme_popart: "Поп-арт",
+      theme_tropic: "Тропік",
+      theme_sunny: "Сонце",
+      share: "Поділитися",
+      settings: "Налаштування AI",
+      newVideo: "+ Нове відео",
+      heroTitle: "Вирізай лише найсоковитіші моменти з відео",
+      heroSub: "Кидай посилання на YouTube або завантажуй ролик з телефону — ClipCut знайде піки емоцій, плавно наведе камеру для Shorts 9:16 та склеїть усе у Full HD!",
+      tabYt: "Посилання на YouTube",
+      tabUp: "Завантажити з ПК / телефону",
+      findBtn: "Знайти хайлайти ✦",
+      urlHint: "Завантаження у 1080p Full HD · аналіз звуку, динаміки сцен та карти «Найпопулярніші моменти» YouTube.",
+      dropTitle: "Перетягни відео сюди або натисни для вибору",
+      dropSub: "MP4, MOV, WebM, MKV · підходить відео прямо з галереї телефону або з ПК",
+      presetLabel: "Стиль нарізки",
+      clipsCountLabel: "Кількість моментів",
+      clipLenLabel: "Довжина одного кліпу",
+      demoCallout: "Хочеш одразу перевірити магію склейки без посилання?",
+      demoBtn: "Запустити демо-відео",
+      f1Title: "Розумна плавна камера",
+      f1Text: "Камера сама плавно стежить за обличчями та дією в кадрі, або фіксується зліва, справа чи по центру.",
+      f2Title: "Максимальна якість",
+      f2Text: "Завантаження у 1080p та експорт через ffmpeg із профілем High (CRF 17) і чистим звуком 192 kbps.",
+      f3Title: "Безкоштовно + OpenAI / Gemini",
+      f3Text: "Знаходить хайлайти безкоштовно локально, а в налаштуваннях можна підключити нейромережу.",
+      modeSource: "Оригінальне відео",
+      modeOutput: "Готова нарізка",
+      stitchBtn: "Склеїти хайлайти ✦",
+      downloadBtn: "Завантажити MP4",
+      foundTitle: "Знайдені моменти",
+      reanalyzeBtn: "Перерахувати",
+      allBtn: "Усі",
+      top3Btn: "Лише Топ-3",
+      reverseBtn: "Перевернути порядок",
+      settingsTitle: "Налаштування движка аналізу",
+      shareTitle: "Поділитися ClipCut AI",
+      copyBtn: "Копіювати",
+      saveBtn: "Зберегти",
+      cancelBtn: "Скасувати",
+      closeBtn: "Закрити",
+    },
+    en: {
+      theme_popart: "Pop-Art",
+      theme_tropic: "Tropic",
+      theme_sunny: "Sunny",
+      share: "Share",
+      settings: "AI Settings",
+      newVideo: "+ New Video",
+      heroTitle: "Cut only the juiciest moments from any video",
+      heroSub: "Drop a YouTube link or upload from your phone — ClipCut finds peak moments, smoothly reframes for 9:16 Shorts, and exports in Full HD!",
+      tabYt: "YouTube Link",
+      tabUp: "Upload from PC / Phone",
+      findBtn: "Find Highlights ✦",
+      urlHint: "Downloads in 1080p Full HD · analyzes audio peaks, scene motion & YouTube Most Replayed heatmap.",
+      dropTitle: "Drag & drop your video here or click to browse",
+      dropSub: "MP4, MOV, WebM, MKV · works with phone gallery or desktop videos",
+      presetLabel: "Editing Style",
+      clipsCountLabel: "Number of Clips",
+      clipLenLabel: "Clip Duration",
+      demoCallout: "Want to test the highlight magic right now without a link?",
+      demoBtn: "Try Demo Video",
+      f1Title: "Smart Smooth 9:16 Camera",
+      f1Text: "Automatically pans smoothly toward faces and action in Shorts mode, or locks left, center, or right.",
+      f2Title: "Maximum Full HD Quality",
+      f2Text: "1080p download and ffmpeg High-profile export (CRF 17) with crisp 192 kbps audio.",
+      f3Title: "Free Local + OpenAI / Gemini",
+      f3Text: "Works free out of the box, with optional OpenAI or Gemini semantic selection in settings.",
+      modeSource: "Source Video",
+      modeOutput: "Highlight Reel",
+      stitchBtn: "Stitch Highlights ✦",
+      downloadBtn: "Download MP4",
+      foundTitle: "Detected Highlights",
+      reanalyzeBtn: "Re-analyze",
+      allBtn: "All",
+      top3Btn: "Top 3 Only",
+      reverseBtn: "Reverse Order",
+      settingsTitle: "Analysis Engine Settings",
+      shareTitle: "Share ClipCut AI",
+      copyBtn: "Copy",
+      saveBtn: "Save",
+      cancelBtn: "Cancel",
+      closeBtn: "Close",
+    },
+  };
+
+  function applyLanguage(lang) {
+    const code = I18N[lang] ? lang : "ru";
+    const t = I18N[code];
+    document.documentElement.lang = code;
+    try {
+      localStorage.setItem(LANG_KEY, code);
+    } catch (_) {}
+
+    document.querySelectorAll("[data-lang-set]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.langSet === code);
+    });
+
+    const setText = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el && val) el.textContent = val;
+    };
+
+    setText('[data-theme-set="popart"]', t.theme_popart);
+    setText('[data-theme-set="tropic"]', t.theme_tropic);
+    setText('[data-theme-set="sunny"]', t.theme_sunny);
+    setText("#openShareBtn", t.share);
+    setText("#openSettingsBtn", t.settings);
+    setText("#newVideoBtn", t.newVideo);
+    setText(".hero-header h1", t.heroTitle);
+    setText(".hero-header p", t.heroSub);
+    setText("#tabYoutube", t.tabYt);
+    setText("#tabUpload", t.tabUp);
+    setText("#startYoutubeBtn", t.findBtn);
+    setText(".url-hint", t.urlHint);
+    setText(".dropzone-title", t.dropTitle);
+    setText(".dropzone-sub", t.dropSub);
+    setText('label[for="presetSelect"]', t.presetLabel);
+    setText('label[for="maxClipsRange"] span:first-child', t.clipsCountLabel);
+    setText('label[for="clipDurationRange"] span:first-child', t.clipLenLabel);
+    setText(".demo-callout", t.demoCallout);
+    setText("#runDemoBtn", t.demoBtn);
+    setText(".card-pink h3", t.f1Title);
+    setText(".card-pink p", t.f1Text);
+    setText(".card-cyan h3", t.f2Title);
+    setText(".card-cyan p", t.f2Text);
+    setText(".card-yellow h3", t.f3Title);
+    setText(".card-yellow p", t.f3Text);
+    setText("#modeSourceBtn", t.modeSource);
+    if (!state.job?.output_duration) setText("#modeOutputBtn", t.modeOutput);
+    setText("#stitchBtn", t.stitchBtn);
+    setText("#downloadBtn", t.downloadBtn);
+    setText(".clips-header h3", t.foundTitle);
+    setText("#reanalyzeBtn", t.reanalyzeBtn);
+    setText("#selectAllClipsBtn", t.allBtn);
+    setText("#selectTop3ClipsBtn", t.top3Btn);
+    setText("#reverseClipsBtn", t.reverseBtn);
+    setText("#settingsModalTitle", t.settingsTitle);
+    setText("#shareModalTitle", t.shareTitle);
+    setText("#copyShareUrlBtn", t.copyBtn);
+    setText("#saveSettingsBtn", t.saveBtn);
+    setText("#cancelSettingsBtn", t.cancelBtn);
+    setText("#closeSettingsBtn", t.closeBtn);
+    setText("#closeShareBtn", t.closeBtn);
+  }
+
+  document.querySelectorAll("[data-lang-set]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.langSet));
+  });
+
   applyTheme(localStorage.getItem(THEME_KEY) || "popart");
+  applyLanguage(localStorage.getItem(LANG_KEY) || "ru");
   updateEngineBadge();
 })();
