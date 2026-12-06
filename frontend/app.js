@@ -119,7 +119,7 @@
   }
 
   function applyTheme(theme) {
-    const valid = ["cinema", "mint", "light"].includes(theme) ? theme : "cinema";
+    const valid = ["popart", "tropic", "sunny"].includes(theme) ? theme : "popart";
     document.documentElement.setAttribute("data-theme", valid);
     try {
       localStorage.setItem(THEME_KEY, valid);
@@ -536,19 +536,19 @@
     ctx.scale(dpr, dpr);
 
     const style = getComputedStyle(document.documentElement);
-    const accent = style.getPropertyValue("--accent").trim() || "#ff5a1f";
-    const amber = style.getPropertyValue("--amber").trim() || "#ffb020";
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const accent = style.getPropertyValue("--accent").trim() || "#ff2e88";
+    const amber = style.getPropertyValue("--amber").trim() || "#ffd60a";
+    const isLight = document.documentElement.getAttribute("data-theme") === "sunny";
 
     const w = rect.width;
     const h = rect.height;
     const dur = Math.max(0.1, state.job.duration || 1);
     const scores = state.job.timeline_scores || [];
 
-    ctx.fillStyle = isLight ? "#eae8e1" : "#111317";
+    ctx.fillStyle = isLight ? "#f7e8ef" : "#110d18";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.05)";
+    ctx.strokeStyle = isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.06)";
     ctx.lineWidth = 1;
     [0.25, 0.5, 0.75].forEach((frac) => {
       const y = Math.round(h * frac) + 0.5;
@@ -563,7 +563,7 @@
       const x1 = (seg.start / dur) * w;
       const x2 = (seg.end / dur) * w;
       ctx.save();
-      ctx.globalAlpha = state.activeSegmentId === seg.id ? 0.36 : 0.2;
+      ctx.globalAlpha = state.activeSegmentId === seg.id ? 0.38 : 0.22;
       ctx.fillStyle = accent;
       ctx.fillRect(x1, 0, Math.max(2, x2 - x1), h);
       ctx.restore();
@@ -587,7 +587,7 @@
 
     const curr = els.videoPlayer.currentTime || 0;
     const px = Math.max(0, Math.min(w, (curr / dur) * w));
-    ctx.strokeStyle = isLight ? "#14161a" : "#ffffff";
+    ctx.strokeStyle = isLight ? "#1a1325" : "#ffffff";
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(px, 0);
@@ -962,6 +962,6 @@
     } catch (_) {}
   });
 
-  applyTheme(localStorage.getItem(THEME_KEY) || "cinema");
+  applyTheme(localStorage.getItem(THEME_KEY) || "popart");
   updateEngineBadge();
 })();
